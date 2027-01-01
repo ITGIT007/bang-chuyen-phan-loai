@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="f1feaa79f3c1">
+<meta name="build" content="1f3fe3bf066f">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#26a69a">
 <title>Nhà Máy Phân Loại – Con Vật, Cây Cối, Rác, Đồ Vật</title>
@@ -82,6 +82,7 @@
   /* ---- Giảm tải cho điện thoại, để trình duyệt không đóng trang giữa chừng ----
      1. giới hạn độ phân giải khi vẽ (mắt thường không thấy khác), 2. không vẽ quá 60 hình/giây, mở bảng lâu thì 30,
      3. trang bị đóng đột ngột: ghi lại, lần sau tự chạy nhẹ hơn và mở lại đúng màn đang chơi. */
+  let been = false; try { been = localStorage.getItem('apf_run_' + SLUG) !== null; } catch (e) { } // đã từng mở game này trên máy
   if (!isHome) {
     const RUN = 'apf_run_' + SLUG, old = LS.get(RUN, null), small = Math.min(screen.width, screen.height) < 1100 && matchMedia('(pointer: coarse)').matches;
     LS.set(RUN, null);
@@ -271,17 +272,21 @@
   const myBuild = () => { const m = document.querySelector('meta[name="build"]'); return m ? m.content : ''; };
   let lastChk = 0, shown = false;
   async function check() {
-    const mine = myBuild(); if (!mine || shown || !/github\.io$/.test(location.hostname) && !window.APF_TEST) return; if (Date.now() - lastChk < 4 * 60e3) return; lastChk = Date.now();
+    const mine = myBuild(); if (!mine || shown || !/github\.io$/.test(location.hostname) && !window.APF_TEST) return; if (Date.now() - lastChk < 45e3) return; lastChk = Date.now();
     try { const r = await fetch(location.pathname, { cache: 'no-store', headers: { Range: 'bytes=0-2047' } }); const tx = await r.text(); const m = tx.match(/<meta name="build" content="([^"]+)"/);
       if (m && m[1] !== mine) showUpd(); } catch (e) { }
   }
-  function showUpd() { if (shown) return; shown = true; const b = document.createElement('button'); b.id = 'apfUpd'; if (isHome) b.className = 'home';
+  function showUpd() { if (shown) return; shown = true; const o = document.getElementById('apfUpd'); if (o) o.remove(); const b = document.createElement('button'); b.id = 'apfUpd'; if (isHome) b.className = 'home';
     b.innerHTML = `${BONG('happy')}<span>✨ Có bản mới – chạm để cập nhật</span>`; document.body.appendChild(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('show')));
     b.onclick = async () => { b.querySelector('span').textContent = '⏳ Đang cập nhật…';
       try { if (window.caches) for (const k of await caches.keys()) { const c = await caches.open(k); await c.delete(location.pathname); } await fetch(location.pathname, { cache: 'reload' }); } catch (e) { }
       location.reload(); }; }
   window.apfShowUpdate = showUpd;
-  addEventListener('load', () => setTimeout(check, 2500));
+  /* trang đã tự lấy bản mới lúc mở: báo cho biết, rồi tự ẩn */
+  function saidUpd() { const mine = myBuild(); if (!mine || isHome) return; const k = 'apf_build_' + SLUG, old = LS.get(k, null); LS.set(k, mine); if (shown || (old ? old === mine : !been)) return;
+    const b = document.createElement('button'); b.id = 'apfUpd'; b.innerHTML = `${BONG('happy')}<span>✨ Đã cập nhật bản mới</span>`; document.body.appendChild(b); const bye = () => { b.classList.remove('show'); setTimeout(() => b.remove(), 500); }; b.onclick = bye; setTimeout(() => b.classList.add('show'), 60); setTimeout(bye, 6000); }
+  addEventListener('load', () => { setTimeout(saidUpd, 1500); setTimeout(check, 2500); });
+  setInterval(() => { if (!document.hidden) check(); }, 60e3); // trang mở sẵn lâu vẫn biết có bản mới
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
 
   /* ---- Thanh nút trong game: luôn gọn trên một dòng ----
@@ -1114,7 +1119,7 @@ D.b_vali = () => { S('M78 44 L78 14 L122 14 L122 44', '#5d666c', 7); S('M78 44 L
 /* ===== KIẾN THỨC ===== */
 const NM = { ga: 'Gà', vit: 'Vịt', chimse: 'Chim sẻ', daibang: 'Đại bàng', cu: 'Cú mèo', vet: 'Vẹt', cong: 'Chim công', cho: 'Chó', meo: 'Mèo', bo: 'Bò', trau: 'Trâu', de: 'Dê', ngua: 'Ngựa', lon: 'Lợn', voi: 'Voi', tho: 'Thỏ', khi: 'Khỉ', gau: 'Gấu', gautruc: 'Gấu trúc', ho: 'Hổ', sutu: 'Sư tử', soi: 'Chó sói', cao: 'Cáo', huou: 'Hươu cao cổ', rua: 'Rùa', ech: 'Ếch', casau: 'Cá sấu', ran: 'Rắn', thanlan: 'Thằn lằn', cachep: 'Cá chép', cavang: 'Cá vàng', caheo: 'Cá heo', doi: 'Dơi', buom: 'Bướm', chuonchuon: 'Chuồn chuồn', ong: 'Ong', tom: 'Tôm', muc: 'Mực',
   xoai: 'Xoài', cam: 'Cam', chuoi: 'Chuối', nho: 'Nho', dua_: 'Dứa', dua: 'Dừa', thanhlong: 'Thanh long', tao: 'Táo', bapcai: 'Bắp cải', carot: 'Cà rốt', suplo: 'Súp lơ', hanh: 'Hành', toi: 'Tỏi', raucai: 'Cải xanh', hong: 'Hồng nhung', huongduong: 'Hướng dương', tulip: 'Tu-líp', dambut: 'Dâm bụt', cuc: 'Cúc vàng',
-  nuoc: 'Uống đủ nước', sua: 'Uống sữa', ngu: 'Ngủ đủ giấc', theduc: 'Tập thể dục', ruatay: 'Rửa tay sạch', thuocla: 'Khói thuốc lá', bia: 'Uống rượu, bia', nuocngot: 'Nhiều nước ngọt', caphe: 'Trẻ nhỏ uống cà phê', thuckhuya: 'Thức khuya', oithiu: 'Ăn thức ăn ôi thiu', keo: 'Ăn nhiều kẹo', com: 'Cơm', banhmi: 'Bánh mì', khoai: 'Khoai lang', ngo: 'Ngô', thit: 'Thịt', trung: 'Trứng', dauphu: 'Đậu phụ',
+  nuoc: 'Uống đủ nước', sua: 'Uống sữa', ngu: 'Ngủ đủ giấc', theduc: 'Tập thể dục', ruatay: 'Rửa tay sạch', thuocla: 'Khói thuốc', bia: 'Đồ uống có cồn', nuocngot: 'Nhiều nước ngọt', caphe: 'Trẻ nhỏ uống cà phê', thuckhuya: 'Thức khuya', oithiu: 'Ăn thức ăn ôi thiu', keo: 'Ăn nhiều kẹo', com: 'Cơm', banhmi: 'Bánh mì', khoai: 'Khoai lang', ngo: 'Ngô', thit: 'Thịt', trung: 'Trứng', dauphu: 'Đậu phụ',
   lua: 'Trồng lúa', than: 'Khai thác than', oto: 'Sản xuất ô tô', dien: 'Sản xuất điện', vai: 'Nhà máy dệt vải', dau: 'Khai thác dầu mỏ', thep: 'Luyện thép', ro: 'Đan rổ tre', non: 'Làm nón lá', gom: 'Nặn đồ gốm', theu: 'Thêu tay', denlong: 'Làm đèn lồng',
   chainhua: 'Chai nhựa rỗng', chaitt: 'Chai thủy tinh', lonnuoc: 'Lon nước rỗng', hopgiay: 'Hộp giấy', bao: 'Báo cũ', vochuoi: 'Vỏ chuối', loitao: 'Lõi táo', rauheo: 'Rau héo', votrung: 'Vỏ trứng', xuongca: 'Xương cá', khangiay: 'Khăn giấy bẩn', batvo: 'Bát sứ vỡ', banchai: 'Bàn chải cũ', ta: 'Tã giấy đã dùng', mieng: 'Miếng rửa bát cũ', pin: 'Pin cũ', bongden: 'Bóng đèn hỏng', thuocsau: 'Chai thuốc trừ sâu', acquy: 'Ắc quy hỏng', thuochan: 'Thuốc hết hạn',
   thot: 'Cái thớt', ghe: 'Cái bàn', cua: 'Cánh cửa', conquay: 'Con quay', muoi: 'Cái muôi', khoa: 'Chìa khóa', noi: 'Cái nồi', dinhvit: 'Đinh vít', keo_: 'Cái kéo', thia: 'Cái thìa', chuong: 'Cái chuông', luoc: 'Cái lược', lego: 'Khối xếp hình', chau: 'Cái chậu', vitcaosu: 'Vịt đồ chơi', aophong: 'Áo phông', khanmat: 'Khăn mặt', goi: 'Cái gối', vay: 'Cái váy', daydong: 'Dây đồng', cocthuytinh: 'Cốc thủy tinh', tay: 'Cục tẩy', dep: 'Dép cao su',
@@ -1153,10 +1158,10 @@ const SETS = {
     items: [['xoai', 'qua', 'Cây xoài cho quả xoài chín vàng, ngọt.'], ['cam', 'qua', 'Cây cam cho quả cam nhiều nước.'], ['chuoi', 'qua', 'Cây chuối cho buồng chuối chín thơm.'], ['nho', 'qua', 'Cây nho cho từng chùm quả nho.'], ['dua_', 'qua', 'Cây dứa cho quả dứa thơm.'], ['dua', 'qua', 'Cây dừa cho quả dừa có nước ngọt mát.'], ['thanhlong', 'qua', 'Cây thanh long cho quả vỏ hồng, ruột nhiều hạt nhỏ.'],
       ['bapcai', 'rau', 'Bắp cải là cây rau, ăn phần lá cuộn.'], ['carot', 'rau', 'Cà rốt là cây rau, ăn phần củ.'], ['suplo', 'rau', 'Súp lơ là cây rau, ăn phần bông.'], ['hanh', 'rau', 'Hành là cây rau gia vị, dùng nấu ăn.'], ['toi', 'rau', 'Tỏi là cây rau gia vị, ăn phần củ.'], ['raucai', 'rau', 'Cải xanh là cây rau, ăn phần lá.'],
       ['hong', 'hoa', 'Hồng nhung trồng để lấy hoa đẹp, thơm.'], ['huongduong', 'hoa', 'Hướng dương có hoa to, vàng rực như Mặt Trời.'], ['tulip', 'hoa', 'Tu-líp trồng để lấy hoa làm đẹp.'], ['dambut', 'hoa', 'Dâm bụt có hoa đỏ, hay trồng làm hàng rào.'], ['cuc', 'hoa', 'Cúc vàng trồng để lấy hoa trưng ngày Tết.']] },
-  khoe: { n: 'Tốt hay có hại cho sức khỏe', kind: 'khay', q: 'Việc này tốt cho sức khỏe hay có hại?', tip: 'Ăn đủ chất, uống đủ nước, ngủ đủ giấc giúp cơ thể khỏe. Tránh xa khói thuốc lá, rượu bia.',
+  khoe: { n: 'Tốt hay có hại cho sức khỏe', kind: 'khay', q: 'Việc này tốt cho sức khỏe hay có hại?', tip: 'Ăn đủ chất, uống đủ nước, ngủ đủ giấc giúp cơ thể khỏe. Tránh xa khói thuốc và đồ uống có cồn.',
     bins: [['tot', 'Tốt cho sức khỏe', '#3f9a5a', 'i_heart'], ['hai', 'Có hại, nên tránh', '#c44a3c', 'i_warn']],
     items: [['nuoc', 'tot', 'Nước giúp cơ thể khỏe và tiêu hóa tốt.'], ['raucai', 'tot', 'Rau xanh có nhiều chất xơ, giúp tiêu hóa tốt.', 'Ăn rau xanh'], ['sua', 'tot', 'Sữa giúp xương và răng chắc khỏe.'], ['tao', 'tot', 'Hoa quả có nhiều vitamin.', 'Ăn hoa quả'], ['ngu', 'tot', 'Ngủ đủ giấc giúp não được nghỉ ngơi, học tốt hơn.'], ['theduc', 'tot', 'Tập thể dục giúp tim khỏe, cơ thể dẻo dai.'], ['ruatay', 'tot', 'Rửa tay sạch trước khi ăn giúp không bị đau bụng, giun sán.'],
-      ['thuocla', 'hai', 'Khói thuốc lá rất hại cho tim, phổi. Tránh xa cả khi người khác hút.'], ['bia', 'hai', 'Rượu bia hại não và gan. Trẻ nhỏ tuyệt đối không uống.'], ['nuocngot', 'hai', 'Nước ngọt có rất nhiều đường, uống nhiều hại răng, dễ béo phì.'], ['caphe', 'hai', 'Cà phê làm tim đập nhanh, khó ngủ. Trẻ nhỏ không nên uống.'], ['thuckhuya', 'hai', 'Thức khuya làm não mệt, mỏi mắt, sáng hôm sau buồn ngủ.'], ['oithiu', 'hai', 'Thức ăn ôi thiu gây đau bụng, tiêu chảy.'], ['keo', 'hai', 'Ăn nhiều kẹo dễ bị sâu răng.']] },
+      ['thuocla', 'hai', 'Khói thuốc rất hại cho tim, phổi. Tránh xa cả khi người khác hút.'], ['bia', 'hai', 'Đồ uống có cồn hại não và gan. Trẻ nhỏ tuyệt đối không uống.'], ['nuocngot', 'hai', 'Nước ngọt có rất nhiều đường, uống nhiều hại răng, dễ béo phì.'], ['caphe', 'hai', 'Cà phê làm tim đập nhanh, khó ngủ. Trẻ nhỏ không nên uống.'], ['thuckhuya', 'hai', 'Thức khuya làm não mệt, mỏi mắt, sáng hôm sau buồn ngủ.'], ['oithiu', 'hai', 'Thức ăn ôi thiu gây đau bụng, tiêu chảy.'], ['keo', 'hai', 'Ăn nhiều kẹo dễ bị sâu răng.']] },
   nhom: { n: 'Nhóm chất dinh dưỡng', kind: 'khay', q: 'Món này cho cơ thể nhiều chất gì nhất?', tip: 'Chất bột đường cho sức chạy nhảy. Chất đạm giúp cơ thể lớn lên. Rau quả cho vitamin và chất xơ.',
     bins: [['bot', 'Chất bột đường', '#d99a3a', 'com'], ['dam', 'Chất đạm', '#c4574a', 'trung'], ['vita', 'Vitamin, chất xơ', '#4f9a3a', 'carot']],
     items: [['com', 'bot', 'Cơm nấu từ gạo, có nhiều chất bột đường.'], ['banhmi', 'bot', 'Bánh mì làm từ bột mì, có nhiều chất bột đường.'], ['khoai', 'bot', 'Khoai lang có nhiều chất bột đường.'], ['ngo', 'bot', 'Ngô có nhiều chất bột đường.'], ['thit', 'dam', 'Thịt có nhiều chất đạm, giúp cơ thể lớn lên.'], ['trung', 'dam', 'Trứng có nhiều chất đạm.'], ['dauphu', 'dam', 'Đậu phụ làm từ đậu nành, có nhiều chất đạm.'], ['cachep', 'dam', 'Cá có nhiều chất đạm.', 'Cá'], ['tom', 'dam', 'Tôm có nhiều chất đạm.'],
