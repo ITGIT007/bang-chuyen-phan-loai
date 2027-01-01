@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="1be260d25eae">
+<meta name="build" content="f1feaa79f3c1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#26a69a">
 <title>Nhà Máy Phân Loại – Con Vật, Cây Cối, Rác, Đồ Vật</title>
@@ -218,12 +218,16 @@
     'nha-khoa-hoc-nhi': ['#c6efe2', '🔬', '', 50, 66, 54, '🧪', 'tilt', 90, 72, 34],
     'pho-den-ghi-nho': ['#ffd2a1', '🏮', 'blink', 38, 58, 42, '🏮', 'swing', 80, 66, 48],
     'que-diem': ['#ffe3b0', '🔥', 'pulse', 78, 44, 34, '🧮', '', 50, 80, 42],
+    'che-tao-robot': ['#33475f', '🤖', 'hop', 54, 72, 54, '🔧', 'blink', 94, 38, 28],
     'robot-lap-trinh': ['#cfe0ea', '🤖', 'hop', 54, 72, 54, '⚡', 'blink', 94, 38, 28],
     'rubik-cua-be': ['#ffe0b0', '🧩', 'spin', 60, 62, 54, '✨', 'blink', 92, 34, 26],
     'tham-tu-vuon-thu': ['#d8ecb4', '🦁', '', 50, 74, 50, '🔎', 'drive', 74, 44, 38],
     'thanh-pho-nho': ['#bfe6ff', '🏙️', '', 60, 66, 60, '🚕', 'drive', 60, 96, 24],
     'theu-mot-net': ['#ffd0d8', '🧵', 'tilt', 48, 72, 46, '🪡', 'chop', 84, 46, 38],
     'tho-moc-nhi': ['#f0d0a0', '🪵', '', 56, 82, 46, '🪚', 'drive', 60, 50, 42],
+    'co-ganh': ['#f3cf9a', '♟️', 'hop', 50, 68, 54, '🏮', 'swing', 90, 40, 30],
+    'do-qua-song': ['#aee0ea', '🛶', 'tilt', 60, 82, 54, '🐐', 'hop', 60, 42, 34],
+    'day-thoc-vao-kho': ['#d9ecae', '🧑‍🌾', 'drive', 42, 66, 46, '🌾', 'tilt', 84, 72, 40],
     'tranh-bo-ruong': ['#d4ecaa', '🌾', 'tilt', 48, 68, 54, '🐲', 'hop', 86, 76, 38],
     'tuan-tra-an-toan': ['#ffe39c', '🦺', '', 52, 72, 52, '🔦', 'swing', 90, 50, 34],
     'vuon-rau': ['#cfeeb0', '🥕', 'hop', 44, 72, 44, '🥬', 'tilt', 82, 74, 42],
@@ -1136,11 +1140,11 @@ const SETS = {
     items: [['cachep', 'nuoc', 'Cá chép bơi dưới nước nhờ vây và đuôi.'], ['cavang', 'nuoc', 'Cá vàng bơi dưới nước nhờ vây và đuôi.'], ['caheo', 'nuoc', 'Cá heo bơi dưới biển nhờ vây và đuôi khỏe.'], ['tom', 'nuoc', 'Tôm sống và bơi dưới nước.'], ['muc', 'nuoc', 'Mực bơi dưới biển, phun nước để lao đi.'],
       ['bo', 'can', 'Bò đi trên cạn bằng bốn chân.'], ['cho', 'can', 'Chó đi và chạy trên cạn bằng bốn chân.'], ['ngua', 'can', 'Ngựa chạy rất nhanh trên cạn.'], ['voi', 'can', 'Voi đi trên cạn bằng bốn chân to khỏe.'], ['huou', 'can', 'Hươu cao cổ đi trên cạn bằng bốn chân dài.'], ['ho', 'can', 'Hổ đi và chạy trên cạn bằng bốn chân.'],
       ['chimse', 'khong', 'Chim sẻ bay trên không nhờ đôi cánh.'], ['daibang', 'khong', 'Đại bàng sải cánh bay rất cao.'], ['doi', 'khong', 'Dơi bay ban đêm nhờ đôi cánh da.'], ['buom', 'khong', 'Bướm bay nhờ cánh mỏng nhiều màu.'], ['chuonchuon', 'khong', 'Chuồn chuồn bay nhờ bốn cánh mỏng.'], ['ong', 'khong', 'Ong bay từ hoa này sang hoa khác.']] },
-  trungbay: { n: 'Đẻ trứng VÀ biết bay', kind: 'pen', two: 1, q: 'Chỉ nhận con vật ĐẺ TRỨNG và BIẾT BAY, phải đủ cả hai! Con khác cho đi tiếp ➜', tip: 'Hỏi hai câu: Nó có đẻ trứng không? Nó có biết bay không? Đủ cả hai mới nhận.',
+  trungbay: { n: 'Đẻ trứng VÀ biết bay', kind: 'pen', two: 1, q: 'Chỉ nhận con vật ĐẺ TRỨNG và BIẾT BAY, phải đủ cả hai! Con khác cho đi tiếp ➜', tip: 'Hỏi hai câu: Con vật có đẻ trứng không? Có biết bay không? Đủ cả hai mới nhận.',
     bins: [['yes', 'Đẻ trứng và biết bay', '#e0a52e', 'i_trungbay']],
     items: [['chimse', 'yes', 'Chim sẻ đẻ trứng và biết bay: đủ cả hai.'], ['daibang', 'yes', 'Đại bàng đẻ trứng và bay rất cao: đủ cả hai.'], ['vet', 'yes', 'Vẹt đẻ trứng và biết bay: đủ cả hai.'], ['cu', 'yes', 'Cú mèo đẻ trứng và biết bay: đủ cả hai.'], ['buom', 'yes', 'Bướm đẻ trứng trên lá và biết bay: đủ cả hai.'], ['chuonchuon', 'yes', 'Chuồn chuồn đẻ trứng xuống nước và biết bay: đủ cả hai.'],
       ['doi', 'pass', 'Dơi biết bay nhưng đẻ con: thiếu một điều.'], ['rua', 'pass', 'Rùa đẻ trứng nhưng không biết bay.'], ['ech', 'pass', 'Ếch đẻ trứng nhưng không biết bay.'], ['casau', 'pass', 'Cá sấu đẻ trứng nhưng không biết bay.'], ['cachep', 'pass', 'Cá chép đẻ trứng nhưng không biết bay.'], ['cho', 'pass', 'Chó đẻ con và không biết bay.'], ['meo', 'pass', 'Mèo đẻ con và không biết bay.']] },
-  concoo: { n: 'Đẻ con VÀ ăn thực vật', kind: 'pen', two: 1, q: 'Chỉ nhận con vật ĐẺ CON và ĂN THỰC VẬT, phải đủ cả hai! Con khác cho đi tiếp ➜', tip: 'Hỏi hai câu: Nó có đẻ con không? Nó có ăn cỏ, lá không? Đủ cả hai mới nhận.',
+  concoo: { n: 'Đẻ con VÀ ăn thực vật', kind: 'pen', two: 1, q: 'Chỉ nhận con vật ĐẺ CON và ĂN THỰC VẬT, phải đủ cả hai! Con khác cho đi tiếp ➜', tip: 'Hỏi hai câu: Con vật có đẻ con không? Có ăn cỏ, lá không? Đủ cả hai mới nhận.',
     bins: [['yes', 'Đẻ con và ăn thực vật', '#6a9a3a', 'i_concoo']],
     items: [['bo', 'yes', 'Bò đẻ con và ăn cỏ: đủ cả hai.'], ['trau', 'yes', 'Trâu đẻ con và ăn cỏ: đủ cả hai.'], ['de', 'yes', 'Dê đẻ con và ăn cỏ, lá: đủ cả hai.'], ['ngua', 'yes', 'Ngựa đẻ con và ăn cỏ: đủ cả hai.'], ['voi', 'yes', 'Voi đẻ con và ăn cỏ, lá: đủ cả hai.'], ['huou', 'yes', 'Hươu cao cổ đẻ con và ăn lá cây: đủ cả hai.'],
       ['ho', 'pass', 'Hổ đẻ con nhưng ăn thịt.'], ['sutu', 'pass', 'Sư tử đẻ con nhưng ăn thịt.'], ['soi', 'pass', 'Chó sói đẻ con nhưng ăn thịt.'], ['daibang', 'pass', 'Đại bàng đẻ trứng và ăn thịt.'], ['casau', 'pass', 'Cá sấu đẻ trứng và ăn thịt.'], ['cu', 'pass', 'Cú mèo đẻ trứng và ăn thịt.']] },
